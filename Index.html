@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+  <base target="_top">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+
+    body {
+
+      margin: 0;
+
+      padding: 20px;
+
+      font-family:
+        Arial,
+        sans-serif;
+
+      background: #f5f5f5;
+
+      color: #222;
+
+    }
+
+
+    .container {
+
+      max-width: 600px;
+
+      margin: auto;
+
+    }
+
+
+    h1 {
+
+      text-align: center;
+
+      font-size: 26px;
+
+      margin:
+        10px 0 25px;
+
+    }
+
+
+    .card {
+
+      background: white;
+
+      border-radius: 14px;
+
+      padding: 20px;
+
+      box-shadow:
+        0 2px 10px
+        rgba(0,0,0,0.08);
+
+    }
+
+
+    .access {
+
+      text-align: center;
+
+      padding: 30px 10px;
+
+    }
+
+
+    .access-icon {
+
+      font-size: 55px;
+
+      margin-bottom: 15px;
+
+    }
+
+
+    .access-title {
+
+      font-size: 22px;
+
+      font-weight: bold;
+
+      margin-bottom: 10px;
+
+    }
+
+
+    .access-text {
+
+      color: #666;
+
+      line-height: 1.5;
+
+    }
+
+
+    .box-content {
+
+      display: none;
+
+    }
+
+
+    .id-display {
+
+      text-align: center;
+
+      font-size: 23px;
+
+      font-weight: bold;
+
+      color: #555;
+
+      margin-bottom: 20px;
+
+    }
+
+
+    label {
+
+      display: block;
+
+      margin-top: 18px;
+
+      margin-bottom: 7px;
+
+      font-weight: bold;
+
+      font-size: 15px;
+
+    }
+
+
+    input,
+    textarea {
+
+      width: 100%;
+
+      border:
+        1px solid #ccc;
+
+      border-radius: 8px;
+
+      padding: 12px;
+
+      font-size: 17px;
+
+      background: white;
+
+    }
+
+
+    textarea {
+
+      min-height: 120px;
+
+      resize: vertical;
+
+    }
+
+
+    button {
+
+      width: 100%;
+
+      margin-top: 20px;
+
+      padding: 14px;
+
+      border: none;
+
+      border-radius: 9px;
+
+      font-size: 17px;
+
+      font-weight: bold;
+
+      cursor: pointer;
+
+    }
+
+
+    .load {
+
+      background: #555;
+
+      color: white;
+
+      margin-top: 10px;
+
+    }
+
+
+    .save {
+
+      background: #1a73e8;
+
+      color: white;
+
+    }
+
+
+    .save:disabled {
+
+      background: #aaa;
+
+    }
+
+
+    .new {
+
+      background: #e8eaed;
+
+      color: #333;
+
+      margin-top: 10px;
+
+    }
+
+
+    #status {
+
+      text-align: center;
+
+      margin-top: 15px;
+
+      min-height: 20px;
+
+      font-size: 14px;
+
+    }
+
+
+    .success {
+
+      color: #188038;
+
+    }
+
+
+    .error {
+
+      color: #d93025;
+
+    }
+
+
+    .loading {
+
+      color: #777;
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+  <h1>📦 Коробки</h1>
+
+
+  <!-- Проверка доступа -->
+
+  <div
+    class="card"
+    id="accessCard"
+  >
+
+    <div class="access">
+
+      <div class="access-icon">
+        🔐
+      </div>
+
+      <div
+        class="access-title"
+        id="accessTitle"
+      >
+        Проверка доступа...
+      </div>
+
+      <div
+        class="access-text"
+        id="accessText"
+      >
+        Проверяем Google-аккаунт.
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- Форма -->
+
+  <div
+    class="card box-content"
+    id="boxCard"
+  >
+
+
+    <div
+      class="id-display"
+      id="idDisplay"
+    >
+      —
+    </div>
+
+
+    <label>
+      ID коробки
+    </label>
+
+
+    <input
+      type="text"
+      id="boxId"
+      placeholder="ID0001"
+      autocomplete="off"
+      onkeydown="idKeyDown(event)"
+    >
+
+
+    <button
+      class="load"
+      onclick="loadBoxFromInput()"
+    >
+      🔍 Загрузить коробку
+    </button>
+
+
+    <label>
+      Название
+    </label>
+
+
+    <input
+      type="text"
+      id="boxName"
+      placeholder="Например: Кухня"
+    >
+
+
+    <label>
+      Вложение
+    </label>
+
+
+    <textarea
+      id="boxContent"
+      placeholder="Что находится в коробке"
+    ></textarea>
+
+
+    <label>
+      Комментарий
+    </label>
+
+
+    <textarea
+      id="boxComment"
+      placeholder="Например: отправили курьером / машиной / распаковали"
+    ></textarea>
+
+
+    <button
+      class="save"
+      id="saveButton"
+      onclick="saveBox()"
+    >
+      💾 Сохранить
+    </button>
+
+
+    <button
+      class="new"
+      onclick="clearForm()"
+    >
+      ➕ Другая коробка
+    </button>
+
+
+    <div id="status"></div>
+
+
+  </div>
+
+
+</div>
+
+
+<script>
+
+
+// ID, пришедший из QR-ссылки
+
+const initialBoxId =
+  <?!= JSON.stringify(boxId || '') ?>;
+
+
+// ============================================================
+// ЗАПУСК
+// ============================================================
+
+window.onload = function() {
+
+  checkAccess();
+
+};
+
+
+// ============================================================
+// ПРОВЕРКА ДОСТУПА
+// ============================================================
+
+function checkAccess() {
+
+  google.script.run
+
+    .withSuccessHandler(function(result) {
+
+      if (!result.allowed) {
+
+        document
+          .getElementById('accessTitle')
+          .textContent =
+            '⛔ Доступ запрещён';
+
+
+        if (result.email) {
+
+          document
+            .getElementById('accessText')
+            .textContent =
+              'Аккаунт ' +
+              result.email +
+              ' не имеет доступа.';
+
+        } else {
+
+          document
+            .getElementById('accessText')
+            .textContent =
+              'Не удалось определить Google-аккаунт.';
+
+        }
+
+        return;
+      }
+
+
+      // Пользователь разрешён
+
+      document
+        .getElementById('accessCard')
+        .style.display =
+          'none';
+
+
+      document
+        .getElementById('boxCard')
+        .style.display =
+          'block';
+
+
+      // Если ID пришёл в QR-ссылке
+
+      if (initialBoxId) {
+
+        document
+          .getElementById('boxId')
+          .value =
+            initialBoxId;
+
+
+        loadBox(initialBoxId);
+
+      }
+
+    })
+
+    .withFailureHandler(function(error) {
+
+      document
+        .getElementById('accessTitle')
+        .textContent =
+          '⚠️ Ошибка';
+
+
+      document
+        .getElementById('accessText')
+        .textContent =
+          error.message;
+
+    })
+
+    .checkAccess();
+
+}
+
+
+// ============================================================
+// ENTER В ПОЛЕ ID
+// ============================================================
+
+function idKeyDown(event) {
+
+  if (event.key === 'Enter') {
+
+    event.preventDefault();
+
+    loadBoxFromInput();
+
+  }
+
+}
+
+
+// ============================================================
+// ЗАГРУЗКА ПО ВВЕДЁННОМУ ID
+// ============================================================
+
+function loadBoxFromInput() {
+
+  const id =
+    document
+      .getElementById('boxId')
+      .value
+      .trim();
+
+
+  loadBox(id);
+
+}
+
+
+// ============================================================
+// ЗАГРУЗКА ДАННЫХ
+// ============================================================
+
+function loadBox(id) {
+
+  id =
+    String(id)
+      .trim()
+      .toUpperCase();
+
+
+  if (!id) {
+
+    setStatus(
+      'Введите ID коробки',
+      'error'
+    );
+
+    return;
+  }
+
+
+  setStatus(
+    'Загрузка...',
+    'loading'
+  );
+
+
+  google.script.run
+
+    .withSuccessHandler(function(box) {
+
+      if (!box) {
+
+        document
+          .getElementById('idDisplay')
+          .textContent =
+            '❌ Не найдена';
+
+
+        setStatus(
+          'Коробка ' +
+          id +
+          ' не найдена',
+          'error'
+        );
+
+        return;
+      }
+
+
+      // ID
+
+      document
+        .getElementById('boxId')
+        .value =
+          box.id;
+
+
+      document
+        .getElementById('idDisplay')
+        .textContent =
+          '📦 ' +
+          box.id;
+
+
+      // Название
+
+      document
+        .getElementById('boxName')
+        .value =
+          box.name || '';
+
+
+      // Вложение
+
+      document
+        .getElementById('boxContent')
+        .value =
+          box.content || '';
+
+
+      // Комментарий
+
+      document
+        .getElementById('boxComment')
+        .value =
+          box.comment || '';
+
+
+      setStatus('');
+
+    })
+
+    .withFailureHandler(function(error) {
+
+      setStatus(
+        error.message,
+        'error'
+      );
+
+    })
+
+    .getBox(id);
+
+}
+
+
+// ============================================================
+// СОХРАНЕНИЕ
+// ============================================================
+
+function saveBox() {
+
+  const id =
+    document
+      .getElementById('boxId')
+      .value
+      .trim();
+
+
+  const name =
+    document
+      .getElementById('boxName')
+      .value;
+
+
+  const content =
+    document
+      .getElementById('boxContent')
+      .value;
+
+
+  const comment =
+    document
+      .getElementById('boxComment')
+      .value;
+
+
+  if (!id) {
+
+    setStatus(
+      'Введите ID коробки',
+      'error'
+    );
+
+    return;
+  }
+
+
+  const button =
+    document
+      .getElementById('saveButton');
+
+
+  button.disabled = true;
+
+  button.textContent =
+    'Сохранение...';
+
+
+  google.script.run
+
+    .withSuccessHandler(function() {
+
+      button.disabled = false;
+
+      button.textContent =
+        '💾 Сохранить';
+
+
+      setStatus(
+        '✓ Сохранено',
+        'success'
+      );
+
+    })
+
+    .withFailureHandler(function(error) {
+
+      button.disabled = false;
+
+      button.textContent =
+        '💾 Сохранить';
+
+
+      setStatus(
+        error.message,
+        'error'
+      );
+
+    })
+
+    .saveBox(
+      id,
+      name,
+      content,
+      comment
+    );
+
+}
+
+
+// ============================================================
+// НОВАЯ КОРОБКА
+// ============================================================
+
+function clearForm() {
+
+  document
+    .getElementById('boxId')
+    .value = '';
+
+
+  document
+    .getElementById('boxName')
+    .value = '';
+
+
+  document
+    .getElementById('boxContent')
+    .value = '';
+
+
+  document
+    .getElementById('boxComment')
+    .value = '';
+
+
+  document
+    .getElementById('idDisplay')
+    .textContent =
+      '—';
+
+
+  setStatus('');
+
+
+  document
+    .getElementById('boxId')
+    .focus();
+
+}
+
+
+// ============================================================
+// СТАТУС
+// ============================================================
+
+function setStatus(
+  text,
+  type
+) {
+
+  const status =
+    document
+      .getElementById('status');
+
+
+  status.textContent =
+    text;
+
+
+  status.className =
+    type || '';
+
+}
+
+</script>
+
+
+</body>
+
+</html>

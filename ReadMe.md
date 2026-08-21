@@ -135,8 +135,7 @@ ID0298
 ```
 
 Количество коробок не ограничивается этим числом.
-
-![[img/img2.png]]
+<img src="img/img2.png">
 
 ---
 
@@ -164,9 +163,8 @@ Index.html
 ### Index.html
 
 Скопируйте содержимое `Index.html` из репозитория в файл `Index.html`.
-
-![[img/img3.png]]
-![[img/img4.png]]
+<img src="img/img3.png">
+<img src="img/img4.png">
 
 ---
 
